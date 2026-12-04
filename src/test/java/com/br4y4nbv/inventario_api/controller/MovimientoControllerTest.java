@@ -200,4 +200,41 @@ class MovimientoControllerTest {
         mockMvc.perform(get(url + "/movimientos").param("sort", "id;drop"))
                 .andExpect(status().isBadRequest());
     }
+
+        @Test
+        void historialGlobalMezclaProductosYMuestraPrimeroElMasReciente() throws Exception {
+        String a = crearProducto("GLO-001");
+        String b = crearProducto("GLO-002");
+        mover(a, "ENTRADA", 10).andExpect(status().isCreated());
+        mover(b, "ENTRADA", 7).andExpect(status().isCreated());
+
+        mockMvc.perform(get("/api/movimientos"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].sku").value("GLO-002"))
+                .andExpect(jsonPath("$.content[1].sku").value("GLO-001"));
+        }
+
+        @Test
+        void historialGlobalFiltraPorTipoYLimitaElTamanoDePagina() throws Exception {
+        String url = crearProducto("GLO-003");
+        mover(url, "ENTRADA", 10).andExpect(status().isCreated());
+        mover(url, "SALIDA", 4).andExpect(status().isCreated());
+
+        mockMvc.perform(get("/api/movimientos").param("tipo", "SALIDA"))
+                .andExpect(jsonPath("$.content[?(@.tipo != 'SALIDA')]").isEmpty())
+                .andExpect(jsonPath("$.content[?(@.sku == 'GLO-003')]").exists());
+
+        mockMvc.perform(get("/api/movimientos").param("size", "500"))
+                .andExpect(jsonPath("$.page.size").value(100));
+        }
+
+        @Test
+        void historialGlobalConParametrosInvalidosDevuelve400() throws Exception {
+        mockMvc.perform(get("/api/movimientos").param("tipo", "VENTA"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(get("/api/movimientos").param("desde", "2026-12-31").param("hasta", "2026-01-01"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(get("/api/movimientos").param("sort", "id;drop"))
+                .andExpect(status().isBadRequest());
+        }
 }

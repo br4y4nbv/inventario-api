@@ -73,7 +73,7 @@ public class MovimientoService {
 
     @Transactional(readOnly = true)
     public Page<MovimientoResponse> historial(Long productoId, MovimientoFiltro filtro, Pageable pageable) {
-        if (!productoRepository.existsById(productoId)) {
+        if (productoId != null && !productoRepository.existsById(productoId)) {
             throw new RecursoNoEncontradoException("Producto " + productoId + " no encontrado");
         }
         if (filtro.desde() != null && filtro.hasta() != null && filtro.desde().isAfter(filtro.hasta())) {

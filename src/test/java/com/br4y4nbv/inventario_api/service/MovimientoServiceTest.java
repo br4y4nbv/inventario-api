@@ -19,6 +19,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -157,5 +160,15 @@ class MovimientoServiceTest {
                 new MovimientoFiltro(null, LocalDate.of(2026, 12, 31), LocalDate.of(2026, 1, 1)),
                 PageRequest.of(0, 10)))
                 .isInstanceOf(PeticionInvalidaException.class);
+    }
+
+    @Test
+    void historialGlobalNoVerificaProductoYConsultaTodos() {
+        when(movimientoRepository.findAll(any(Specification.class), any(Pageable.class)))
+                .thenReturn(Page.empty());
+
+        servicio.historial(null, new MovimientoFiltro(null, null, null), PageRequest.of(0, 10));
+
+        verifyNoInteractions(productoRepository);
     }
 }

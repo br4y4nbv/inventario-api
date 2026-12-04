@@ -239,4 +239,13 @@ class SeguridadApiTest {
         mockMvc.perform(delete(url).header(HttpHeaders.AUTHORIZATION, bearer(token)))
                 .andExpect(status().isForbidden());
     }
+
+    @Test
+        void historialGlobalExigeTokenYLoPermiteAUser() throws Exception {
+        mockMvc.perform(get("/api/movimientos")).andExpect(status().isUnauthorized());
+
+        String token = tokenUser("global@test.com");
+        mockMvc.perform(get("/api/movimientos").header(HttpHeaders.AUTHORIZATION, bearer(token)))
+                .andExpect(status().isOk());
+        }
 }

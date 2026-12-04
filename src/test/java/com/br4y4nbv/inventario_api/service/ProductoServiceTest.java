@@ -99,4 +99,16 @@ class ProductoServiceTest {
                 .isInstanceOf(PeticionInvalidaException.class);
         verifyNoInteractions(productoRepository);
     }
+    
+    @Test
+    void actualizarUnProductoInactivoSeRechazaSinCambiarNada() {
+        Producto p = existente();
+        p.setActivo(false);
+        when(productoRepository.findById(1L)).thenReturn(Optional.of(p));
+
+        assertThatThrownBy(() -> servicio.actualizar(1L,
+                new ProductoActualizacion("Nuevo", new BigDecimal("5.00"), 3)))
+                .isInstanceOf(ConflictoException.class);
+        assertThat(p.getNombre()).isEqualTo("Viejo");
+    }
 }

@@ -87,6 +87,7 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
+    @ApiResponse(responseCode = "409", description = "El producto está inactivo y no se puede editar")
     @Operation(summary = "Actualizar nombre, precio y stock mínimo",
                description = "Solo ADMIN. El SKU y el stock no se pueden editar por aquí.")
     public ProductoResponse actualizar(@PathVariable Long id,
