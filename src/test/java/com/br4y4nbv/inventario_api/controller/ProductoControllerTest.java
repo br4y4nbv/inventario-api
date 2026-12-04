@@ -187,4 +187,16 @@ class ProductoControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.page.size").value(100));
     }
+
+    @Test
+    void editarUnProductoDesactivadoDevuelve409() throws Exception {
+        String url = crear("UPD-002", "Monitor viejo");
+        mockMvc.perform(delete(url)).andExpect(status().isNoContent());
+
+        mockMvc.perform(put(url).contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nombre":"Otro nombre","precio":1000.00,"stockMinimo":2}
+                                """))
+                .andExpect(status().isConflict());
+    }
 }

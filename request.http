@@ -151,3 +151,7 @@ Authorization: Bearer {{tokenUser}}
 ### Orden no permitido: debe dar 400
 GET {{host}}/api/productos?sort=version
 Authorization: Bearer {{tokenUser}}
+
+### Historial global de movimientos
+GET {{host}}/api/movimientos?tipo=SALIDA&size=10
+Authorization: Bearer {{tokenUser}}

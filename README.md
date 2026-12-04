@@ -99,6 +99,7 @@ una prueba que lanza ocho ventas simultáneas.
 | POST, PUT, DELETE | `/api/productos` | Solo `ADMIN` |
 | POST | `/api/productos/{id}/movimientos` | `USER` o `ADMIN` |
 | GET | `/api/productos/{id}/movimientos` | `USER` o `ADMIN` |
+| GET | `/api/movimientos` | `USER` o `ADMIN` |
 | GET | `/actuator/health` | Público |
 
 La referencia completa, con ejemplos y códigos de respuesta, está en Swagger UI (`/swagger-ui.html`).

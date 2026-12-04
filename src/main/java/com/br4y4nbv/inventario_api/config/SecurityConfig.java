@@ -31,6 +31,7 @@ public class SecurityConfig {
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/productos/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/movimientos").hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/productos/*/movimientos").hasAnyRole("USER", "ADMIN")
                 .requestMatchers("/api/productos/**").hasRole("ADMIN")    // crear, editar y desactivar
                 .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()

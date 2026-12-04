@@ -60,6 +60,9 @@ public class ProductoService {
     @Transactional
     public ProductoResponse actualizar(Long id, ProductoActualizacion datos) {
         Producto producto = buscar(id);
+        if (!producto.isActivo()) {
+            throw new ConflictoException("El producto está inactivo y no se puede editar");
+        }
         producto.setNombre(datos.nombre().trim());
         producto.setPrecio(datos.precio());
         producto.setStockMinimo(datos.stockMinimo());

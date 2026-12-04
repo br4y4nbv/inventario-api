@@ -28,7 +28,7 @@ import java.util.Set;
 @Tag(name = "Movimientos", description = "Entradas, salidas y ajustes de stock. USER o ADMIN.")
 public class MovimientoController {
 
-    private static final Set<String> CAMPOS_ORDEN = Set.of("fecha", "cantidad", "tipo");
+    static final Set<String> CAMPOS_ORDEN = Set.of("fecha", "cantidad", "tipo");
 
     private final MovimientoReintentos movimientoReintentos;
 

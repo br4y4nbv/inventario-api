@@ -18,7 +18,9 @@ public final class MovimientoSpecs {
     public static Specification<Movimiento> filtrar(Long productoId, MovimientoFiltro f) {
         return (root, query, cb) -> {
             List<Predicate> condiciones = new ArrayList<>();
-            condiciones.add(cb.equal(root.get("producto").get("id"), productoId));
+            if (productoId != null) {
+                condiciones.add(cb.equal(root.get("producto").get("id"), productoId));
+            }
 
             if (f.tipo() != null) {
                 condiciones.add(cb.equal(root.get("tipo"), f.tipo()));
